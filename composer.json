@@ -1,0 +1,51 @@
+{
+  "name": "crawlora/boxofficemojo",
+  "description": "PHP client for Crawlora's hosted Box Office Mojo API. Access box office grosses, release calendars, weekend and annual charts, titles, franchises, brands, genres, and showdowns.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "boxofficemojo",
+    "box-office-mojo",
+    "boxofficemojo-api",
+    "box-office-mojo-api",
+    "boxofficemojo-scraper",
+    "box-office-mojo-scraper",
+    "boxofficemojo-data",
+    "box-office-mojo-data",
+    "boxofficemojo-box-office-grosses",
+    "boxofficemojo-release-calendars",
+    "boxofficemojo-weekend-annual-charts",
+    "boxofficemojo-titles",
+    "boxofficemojo-franchises",
+    "boxofficemojo-brands",
+    "boxofficemojo-genres"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Boxofficemojo\\": "php/src/Crawlora/Boxofficemojo/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Boxofficemojo\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=boxofficemojo-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-boxofficemojo",
+    "docs": "https://github.com/Crawlora-org/crawlora-boxofficemojo/blob/main/php/README.md"
+  }
+}

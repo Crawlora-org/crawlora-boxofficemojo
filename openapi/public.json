@@ -1,0 +1,4183 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.CalendarChangeDay": {
+      "properties": {
+        "change_date": {
+          "example": "June 3, 2026",
+          "type": "string"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.CalendarChangeRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.CalendarChangeRow": {
+      "properties": {
+        "distributor": {
+          "example": "A24",
+          "type": "string"
+        },
+        "new_date": {
+          "example": "Sep 4, 2026",
+          "type": "string"
+        },
+        "new_date_path": {
+          "example": "/calendar/2026-09-04/",
+          "type": "string"
+        },
+        "new_date_url": {
+          "example": "https://www.boxofficemojo.com/calendar/2026-09-04/",
+          "type": "string"
+        },
+        "old_date": {
+          "example": "New",
+          "type": "string"
+        },
+        "old_date_path": {
+          "example": "/calendar/2026-11-09/",
+          "type": "string"
+        },
+        "old_date_url": {
+          "example": "https://www.boxofficemojo.com/calendar/2026-11-09/",
+          "type": "string"
+        },
+        "release": {
+          "example": "Onslaught",
+          "type": "string"
+        },
+        "release_path": {
+          "example": "/release/rl1907458049/",
+          "type": "string"
+        },
+        "release_url": {
+          "example": "https://www.boxofficemojo.com/release/rl1907458049/",
+          "type": "string"
+        },
+        "scale": {
+          "example": "Wide",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.CalendarChangesResponse": {
+      "properties": {
+        "fetched_at": {
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "range": {
+          "example": "1-30 of 10,162",
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.CalendarChangeDay"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "example": "https://www.boxofficemojo.com/calendar/changes/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.CalendarDateResponse": {
+      "properties": {
+        "date": {
+          "description": "Release date requested, in YYYY-MM-DD.",
+          "example": "2026-09-04",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "description": "Releases scheduled for that date, one item per release.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.CalendarReleaseRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/calendar/2026-09-04/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.CalendarDateRows": {
+      "properties": {
+        "date": {
+          "description": "Release date heading as shown on the calendar, for example `September 4, 2026`.",
+          "example": "September 4, 2026",
+          "type": "string"
+        },
+        "releases": {
+          "description": "Releases scheduled for that date, one item per release.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.CalendarReleaseRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.CalendarReleaseRow": {
+      "properties": {
+        "cast": {
+          "description": "Names of the cast members listed for the release.",
+          "example": [
+            "Mark Wahlberg"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "distributor": {
+          "description": "Studio or distributor handling the release.",
+          "example": "Sony Pictures Entertainment (SPE)",
+          "type": "string"
+        },
+        "genres": {
+          "description": "Genres listed for the release.",
+          "example": [
+            "Action"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_hi_res_url": {
+          "description": "URL of the larger poster image for the release.",
+          "example": "https://m.media-amazon.com/images/M/...jpg",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the poster image for the release.",
+          "example": "https://m.media-amazon.com/images/M/...jpg",
+          "type": "string"
+        },
+        "release": {
+          "description": "Release name as shown on the calendar.",
+          "example": "By Any Means",
+          "type": "string"
+        },
+        "release_id": {
+          "description": "Box Office Mojo release id, starting with `rl`. Use it with the release endpoint.",
+          "example": "rl564363265",
+          "type": "string"
+        },
+        "release_path": {
+          "description": "Path of the release page on Box Office Mojo, for example `/release/rl564363265/`.",
+          "example": "/release/rl564363265/",
+          "type": "string"
+        },
+        "release_url": {
+          "description": "Full URL of the release page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/release/rl564363265/",
+          "type": "string"
+        },
+        "scale": {
+          "description": "Release scale shown on the calendar, for example `Wide`.",
+          "example": "Wide",
+          "type": "string"
+        },
+        "title_id": {
+          "description": "Title id of the film, starting with `tt`. Use it with the title endpoint.",
+          "example": "tt0499549",
+          "type": "string"
+        },
+        "title_path": {
+          "description": "Path of the title page on Box Office Mojo, for example `/title/tt0499549/`.",
+          "example": "/title/tt0499549/",
+          "type": "string"
+        },
+        "title_url": {
+          "description": "Full URL of the title page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/title/tt0499549/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.CalendarResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "month": {
+          "description": "Calendar month requested, as a number.",
+          "example": 9,
+          "type": "integer"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "description": "Release dates in the month, each with the releases scheduled for it.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.CalendarDateRows"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/calendar/2026-09-01/",
+          "type": "string"
+        },
+        "year": {
+          "description": "Calendar year requested.",
+          "example": 2026,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.DomesticDateResponse": {
+      "properties": {
+        "date": {
+          "description": "Day requested, in YYYY-MM-DD.",
+          "example": "2025-12-25",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "description": "Rows of the domestic daily chart, one per release, in chart order.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.DomesticDateRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/date/2025-12-25/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.DomesticDateRow": {
+      "properties": {
+        "average": {
+          "description": "Average gross per theater for the day, in US dollars.",
+          "example": 6482,
+          "type": "integer"
+        },
+        "average_raw": {
+          "description": "Average gross per theater, as Box Office Mojo displays it, for example `$6,482`.",
+          "example": "$6,482",
+          "type": "string"
+        },
+        "daily_gross": {
+          "description": "Domestic gross for the day, in US dollars.",
+          "example": 24631680,
+          "type": "integer"
+        },
+        "daily_gross_raw": {
+          "description": "Daily domestic gross, as Box Office Mojo displays it, for example `$24,631,680`.",
+          "example": "$24,631,680",
+          "type": "string"
+        },
+        "day_change": {
+          "description": "Change in daily gross from the previous day, as a fraction (0.122 is +12.2%).",
+          "example": 0.122,
+          "type": "number"
+        },
+        "days": {
+          "description": "Number of days the release has been in theaters, as shown in the Days column.",
+          "example": 8,
+          "type": "integer"
+        },
+        "distributor": {
+          "description": "Studio or distributor handling the release.",
+          "example": "20th Century Studios",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position on this day's chart.",
+          "example": 1,
+          "type": "integer"
+        },
+        "release": {
+          "description": "Release name as shown on the daily chart.",
+          "example": "Avatar: Fire and Ash",
+          "type": "string"
+        },
+        "release_path": {
+          "description": "Path of the release page on Box Office Mojo, for example `/release/rl3389031937/`.",
+          "example": "/release/rl3389031937/",
+          "type": "string"
+        },
+        "release_url": {
+          "description": "Full URL of the release page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/release/rl3389031937/",
+          "type": "string"
+        },
+        "theaters": {
+          "description": "Number of theaters showing the release that day.",
+          "example": 3800,
+          "type": "integer"
+        },
+        "total_gross": {
+          "description": "Domestic gross of the release to date, in US dollars.",
+          "example": 153827123,
+          "type": "integer"
+        },
+        "total_gross_raw": {
+          "description": "Domestic gross to date, as Box Office Mojo displays it, for example `$153,827,123`.",
+          "example": "$153,827,123",
+          "type": "string"
+        },
+        "week_change": {
+          "description": "Change in daily gross from the same day last week, as a fraction (-0.141 is -14.1%).",
+          "example": -0.141,
+          "type": "number"
+        },
+        "yesterday_rank": {
+          "description": "Position on the previous day's chart.",
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.DomesticWeekendResponse": {
+      "properties": {
+        "date_range": {
+          "description": "Weekend dates, for example `December 26-28, 2025`.",
+          "example": "December 26-28, 2025",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "description": "Rows of the domestic weekend chart, one per release, in chart order.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.DomesticWeekendRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/weekend/2025W52/",
+          "type": "string"
+        },
+        "week": {
+          "description": "Week number of the requested weekend within the year.",
+          "example": 52,
+          "type": "integer"
+        },
+        "year": {
+          "description": "Year of the requested weekend.",
+          "example": 2025,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.DomesticWeekendRow": {
+      "properties": {
+        "average": {
+          "description": "Average weekend gross per theater, in US dollars.",
+          "example": 16602,
+          "type": "integer"
+        },
+        "average_raw": {
+          "description": "Average weekend gross per theater, as Box Office Mojo displays it, for example `$16,602`.",
+          "example": "$16,602",
+          "type": "string"
+        },
+        "change_percent": {
+          "description": "Change in weekend gross from the previous weekend, as a fraction (-0.292 is -29.2%).",
+          "example": -0.292,
+          "type": "number"
+        },
+        "distributor": {
+          "description": "Studio or distributor handling the release.",
+          "example": "20th Century Studios",
+          "type": "string"
+        },
+        "estimated": {
+          "description": "`true` when Box Office Mojo flags the weekend figures as estimates.",
+          "example": false,
+          "type": "boolean"
+        },
+        "gross": {
+          "description": "Gross for the weekend, in US dollars.",
+          "example": 63087667,
+          "type": "integer"
+        },
+        "gross_raw": {
+          "description": "Weekend gross, as Box Office Mojo displays it, for example `$63,087,667`.",
+          "example": "$63,087,667",
+          "type": "string"
+        },
+        "last_week_rank": {
+          "description": "Position on the previous weekend's chart.",
+          "example": 1,
+          "type": "integer"
+        },
+        "new_this_week": {
+          "description": "`true` when the release is new on the chart this weekend.",
+          "example": false,
+          "type": "boolean"
+        },
+        "rank": {
+          "description": "Position on this weekend's chart.",
+          "example": 1,
+          "type": "integer"
+        },
+        "release": {
+          "description": "Release name as shown on the weekend chart.",
+          "example": "Avatar: Fire and Ash",
+          "type": "string"
+        },
+        "release_id": {
+          "description": "Live weekend charts typically link /release/rl…/ rather than /title/tt….",
+          "example": "rl3389031937",
+          "type": "string"
+        },
+        "release_path": {
+          "description": "Path of the release page on Box Office Mojo, for example `/release/rl3389031937/`.",
+          "example": "/release/rl3389031937/",
+          "type": "string"
+        },
+        "release_url": {
+          "description": "Full URL of the release page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/release/rl3389031937/",
+          "type": "string"
+        },
+        "theater_change": {
+          "description": "Change in theater count from the previous weekend.",
+          "example": 0,
+          "type": "integer"
+        },
+        "theaters": {
+          "description": "Number of theaters showing the release that weekend.",
+          "example": 3800,
+          "type": "integer"
+        },
+        "title_id": {
+          "description": "Title id of the film, starting with `tt`, when the chart links to a title page.",
+          "example": "tt1757678",
+          "type": "string"
+        },
+        "title_path": {
+          "description": "Path of the title page on Box Office Mojo, when the chart links to one.",
+          "example": "/title/tt1757678/",
+          "type": "string"
+        },
+        "title_url": {
+          "description": "Full URL of the title page on Box Office Mojo, when the chart links to one.",
+          "example": "https://www.boxofficemojo.com/title/tt1757678/",
+          "type": "string"
+        },
+        "total_gross": {
+          "description": "Domestic gross of the release to date, in US dollars.",
+          "example": 216914790,
+          "type": "integer"
+        },
+        "total_gross_raw": {
+          "description": "Domestic gross to date, as Box Office Mojo displays it, for example `$216,914,790`.",
+          "example": "$216,914,790",
+          "type": "string"
+        },
+        "weeks": {
+          "description": "Number of weeks the release has been in theaters.",
+          "example": 2,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.DomesticYearResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "grosses_option": {
+          "description": "Grosses view of the yearly chart; always `calendar_grosses`, which counts gross earned within the calendar year.",
+          "example": "calendar_grosses",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "description": "Rows of the domestic yearly chart, one per release, in chart order.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.DomesticYearRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/year/2025/?grossesOption=calendarGrosses",
+          "type": "string"
+        },
+        "year": {
+          "description": "Calendar year of the chart.",
+          "example": 2025,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.DomesticYearRow": {
+      "properties": {
+        "budget": {
+          "description": "Production budget in US dollars, when the chart lists one.",
+          "example": 100000000,
+          "type": "integer"
+        },
+        "budget_raw": {
+          "description": "Production budget as Box Office Mojo displays it, for example `$100,000,000`. Omitted when the chart lists none.",
+          "example": "$100,000,000",
+          "type": "string"
+        },
+        "distributor": {
+          "description": "Studio or distributor handling the release.",
+          "example": "Walt Disney Studios Motion Pictures",
+          "type": "string"
+        },
+        "estimated": {
+          "description": "`true` when Box Office Mojo flags the row's figures as estimates (the chart's `Estimated` column; the same value `new_this_year` carries).",
+          "example": false,
+          "type": "boolean"
+        },
+        "genre": {
+          "description": "Genres of the release as the chart lists them, for example `Adventure Comedy`. Omitted when the chart shows no genre.",
+          "example": "Adventure Comedy",
+          "type": "string"
+        },
+        "gross": {
+          "description": "Domestic gross earned within the calendar year, in US dollars.",
+          "example": 423778855,
+          "type": "integer"
+        },
+        "gross_raw": {
+          "description": "Domestic gross within the year, as Box Office Mojo displays it, for example `$423,778,855`.",
+          "example": "$423,778,855",
+          "type": "string"
+        },
+        "new_this_year": {
+          "description": "`true` when Box Office Mojo flags the row's yearly figures as estimates.",
+          "example": false,
+          "type": "boolean"
+        },
+        "rank": {
+          "description": "Position on the yearly chart.",
+          "example": 1,
+          "type": "integer"
+        },
+        "release": {
+          "description": "Release name as shown on the yearly chart.",
+          "example": "Lilo & Stitch",
+          "type": "string"
+        },
+        "release_date": {
+          "description": "Release date as shown on the chart, for example `May 23`.",
+          "example": "May 23",
+          "type": "string"
+        },
+        "release_path": {
+          "description": "Path of the release page on Box Office Mojo, for example `/release/rl4045406209/`.",
+          "example": "/release/rl4045406209/",
+          "type": "string"
+        },
+        "release_url": {
+          "description": "Full URL of the release page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/release/rl4045406209/",
+          "type": "string"
+        },
+        "running_time": {
+          "description": "Running time as Box Office Mojo displays it, for example `1 hr 48 min`. Omitted when the chart lists none.",
+          "example": "1 hr 48 min",
+          "type": "string"
+        },
+        "theaters": {
+          "description": "Number of theaters showing the release.",
+          "example": 4410,
+          "type": "integer"
+        },
+        "total_gross": {
+          "description": "Domestic gross of the release to date, in US dollars.",
+          "example": 423778855,
+          "type": "integer"
+        },
+        "total_gross_raw": {
+          "description": "Domestic gross to date, as Box Office Mojo displays it, for example `$423,778,855`.",
+          "example": "$423,778,855",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.LifetimeGrossRow": {
+      "properties": {
+        "lifetime_gross": {
+          "description": "Lifetime gross of the title, in US dollars.",
+          "example": 2923710708,
+          "type": "integer"
+        },
+        "lifetime_gross_raw": {
+          "description": "Lifetime gross, as Box Office Mojo displays it, for example `$2,923,710,708`.",
+          "example": "$2,923,710,708",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position on the lifetime gross chart.",
+          "example": 1,
+          "type": "integer"
+        },
+        "title": {
+          "description": "Title name as shown on the chart.",
+          "example": "Avatar",
+          "type": "string"
+        },
+        "title_id": {
+          "description": "Title id of the film, starting with `tt`. Use it with the title endpoint.",
+          "example": "tt0499549",
+          "type": "string"
+        },
+        "title_path": {
+          "description": "Path of the title page on Box Office Mojo, for example `/title/tt0499549/`.",
+          "example": "/title/tt0499549/",
+          "type": "string"
+        },
+        "title_url": {
+          "description": "Full URL of the title page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/title/tt0499549/",
+          "type": "string"
+        },
+        "year": {
+          "description": "Release year of the title.",
+          "example": 2009,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.LifetimeGrossesResponse": {
+      "properties": {
+        "area": {
+          "description": "Chart area that was returned: `worldwide` or `domestic`.",
+          "example": "worldwide",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "offset": {
+          "description": "Number of rows skipped before this page, in steps of 200.",
+          "example": 0,
+          "type": "integer"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "range": {
+          "description": "Range of ranks shown and the chart size, for example `1-200 of 1,000`.",
+          "example": "1-200 of 1,000",
+          "type": "string"
+        },
+        "results": {
+          "description": "Rows of the lifetime gross chart, one per title, in chart order.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.LifetimeGrossRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/chart/top_lifetime_gross/?area=XWW",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.MarketGross": {
+      "properties": {
+        "gross_raw": {
+          "description": "Lifetime gross in the market, as Box Office Mojo displays it, for example `$181,757,632`.",
+          "example": "$181,757,632",
+          "type": "string"
+        },
+        "lifetime_gross": {
+          "description": "Lifetime gross of the title in the market, in US dollars.",
+          "example": 181757632,
+          "type": "integer"
+        },
+        "market": {
+          "description": "Market name, such as a country or territory.",
+          "example": "France",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Rank shown for the market in the Rank column.",
+          "example": 2,
+          "type": "integer"
+        },
+        "release_count": {
+          "description": "Number of releases of the title in the market.",
+          "example": 3,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.MarketGrossTable": {
+      "properties": {
+        "markets": {
+          "description": "Gross figures for each market in the region.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.MarketGross"
+          },
+          "type": "array"
+        },
+        "region": {
+          "description": "Region name as shown on the title page, for example `EMEA`.",
+          "example": "EMEA",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ReleaseDailyRow": {
+      "properties": {
+        "average": {
+          "example": 6341,
+          "type": "integer"
+        },
+        "average_raw": {
+          "example": "$6,341",
+          "type": "string"
+        },
+        "daily_gross": {
+          "example": 24123456,
+          "type": "integer"
+        },
+        "daily_gross_raw": {
+          "example": "$24,123,456",
+          "type": "string"
+        },
+        "date": {
+          "example": "Dec 19",
+          "type": "string"
+        },
+        "day": {
+          "example": 7,
+          "type": "integer"
+        },
+        "day_change": {
+          "example": 0.124,
+          "type": "number"
+        },
+        "day_of_week": {
+          "example": "Fri",
+          "type": "string"
+        },
+        "estimated": {
+          "description": "Estimated is `true` when Box Office Mojo flags the weekend figures as estimates, on the weekend-performance rows only (the table's `Estimated` column).",
+          "example": false,
+          "type": "boolean"
+        },
+        "rank": {
+          "example": 1,
+          "type": "integer"
+        },
+        "theater_change": {
+          "description": "TheaterChange is the change in theater count from the previous weekend, on the weekend-performance rows only (the table's `Change` column).",
+          "example": -120,
+          "type": "integer"
+        },
+        "theaters": {
+          "example": 3800,
+          "type": "integer"
+        },
+        "total_gross": {
+          "example": 153827123,
+          "type": "integer"
+        },
+        "total_gross_raw": {
+          "example": "$153,827,123",
+          "type": "string"
+        },
+        "week_change": {
+          "example": -0.141,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ReleaseGroup": {
+      "properties": {
+        "domestic": {
+          "description": "Domestic gross of the release group, in US dollars.",
+          "example": 749766139,
+          "type": "integer"
+        },
+        "domestic_raw": {
+          "description": "Domestic gross, as Box Office Mojo displays it, for example `$749,766,139`.",
+          "example": "$749,766,139",
+          "type": "string"
+        },
+        "international": {
+          "description": "International gross of the release group, in US dollars.",
+          "example": 1993811448,
+          "type": "integer"
+        },
+        "international_raw": {
+          "description": "International gross, as Box Office Mojo displays it, for example `$1,993,811,448`.",
+          "example": "$1,993,811,448",
+          "type": "string"
+        },
+        "markets": {
+          "description": "Number of markets the release group played in, for example `77 markets`.",
+          "example": "77 markets",
+          "type": "string"
+        },
+        "name": {
+          "description": "Release group name, for example `Original Release`.",
+          "example": "Original Release",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path of the release group page on Box Office Mojo, for example `/releasegroup/gr3486798341/`.",
+          "example": "/releasegroup/gr3486798341/",
+          "type": "string"
+        },
+        "rollout": {
+          "description": "Date range over which the release group rolled out, for example `December 16-January 15, 2010`.",
+          "example": "December 16-January 15, 2010",
+          "type": "string"
+        },
+        "url": {
+          "description": "Full URL of the release group page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/releasegroup/gr3486798341/",
+          "type": "string"
+        },
+        "worldwide": {
+          "description": "Worldwide gross of the release group, in US dollars.",
+          "example": 2743577587,
+          "type": "integer"
+        },
+        "worldwide_raw": {
+          "description": "Worldwide gross, as Box Office Mojo displays it, for example `$2,743,577,587`.",
+          "example": "$2,743,577,587",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ReleaseGroupMarketRow": {
+      "properties": {
+        "gross": {
+          "description": "Gross in the market, in US dollars.",
+          "example": 174376309,
+          "type": "integer"
+        },
+        "gross_raw": {
+          "description": "Gross in the market, as Box Office Mojo displays it, for example `$174,376,309`.",
+          "example": "$174,376,309",
+          "type": "string"
+        },
+        "market": {
+          "description": "Market name, such as a country or territory.",
+          "example": "France",
+          "type": "string"
+        },
+        "opening": {
+          "description": "Opening gross in the market, in US dollars.",
+          "example": 17436397,
+          "type": "integer"
+        },
+        "opening_raw": {
+          "description": "Opening gross in the market, as Box Office Mojo displays it, for example `$17,436,397`.",
+          "example": "$17,436,397",
+          "type": "string"
+        },
+        "release_date": {
+          "description": "Release date in the market, for example `Dec 16, 2009`.",
+          "example": "Dec 16, 2009",
+          "type": "string"
+        },
+        "release_path": {
+          "description": "Path of the market's release page on Box Office Mojo, for example `/release/rl1848870401/`.",
+          "example": "/release/rl1848870401/",
+          "type": "string"
+        },
+        "release_url": {
+          "description": "Full URL of the market's release page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/release/rl1848870401/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ReleaseGroupRegionTable": {
+      "properties": {
+        "markets": {
+          "description": "Release figures for each market in the region.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.ReleaseGroupMarketRow"
+          },
+          "type": "array"
+        },
+        "region": {
+          "description": "Region name as shown on the release group page, for example `Europe, Middle East, and Africa`.",
+          "example": "Europe, Middle East, and Africa",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ReleaseGroupResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path of the release group page on Box Office Mojo, for example `/releasegroup/gr3486798341/`.",
+          "example": "/releasegroup/gr3486798341/",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "regions": {
+          "description": "Market tables grouped by region.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.ReleaseGroupRegionTable"
+          },
+          "type": "array"
+        },
+        "release_group_id": {
+          "description": "Box Office Mojo release group id, starting with `gr`.",
+          "example": "gr3486798341",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/releasegroup/gr3486798341/",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title name the release group belongs to.",
+          "example": "Avatar",
+          "type": "string"
+        },
+        "title_id": {
+          "description": "Title id of the film, starting with `tt`. Use it with the title endpoint.",
+          "example": "tt0499549",
+          "type": "string"
+        },
+        "title_path": {
+          "description": "Path of the title page on Box Office Mojo, for example `/title/tt0499549/`.",
+          "example": "/title/tt0499549/",
+          "type": "string"
+        },
+        "title_url": {
+          "description": "Full URL of the title page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/title/tt0499549/",
+          "type": "string"
+        },
+        "url": {
+          "description": "Full URL of the release group page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/releasegroup/gr3486798341/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ReleaseResponse": {
+      "properties": {
+        "daily_grosses": {
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.ReleaseDailyRow"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "path": {
+          "example": "/release/rl3389031937/",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "release_id": {
+          "example": "rl3389031937",
+          "type": "string"
+        },
+        "source_url": {
+          "example": "https://www.boxofficemojo.com/release/rl3389031937/",
+          "type": "string"
+        },
+        "summary": {
+          "$ref": "#/definitions/boxofficemojo.ReleaseSummary"
+        },
+        "title": {
+          "example": "Avatar: Fire and Ash",
+          "type": "string"
+        },
+        "title_id": {
+          "example": "tt0499549",
+          "type": "string"
+        },
+        "title_path": {
+          "example": "/title/tt0499549/",
+          "type": "string"
+        },
+        "title_url": {
+          "example": "https://www.boxofficemojo.com/title/tt0499549/",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.boxofficemojo.com/release/rl3389031937/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ReleaseSummary": {
+      "properties": {
+        "budget": {
+          "example": 400000000,
+          "type": "integer"
+        },
+        "budget_raw": {
+          "example": "$400,000,000",
+          "type": "string"
+        },
+        "distributor": {
+          "example": "20th Century Studios",
+          "type": "string"
+        },
+        "genres": {
+          "example": "Action Adventure Fantasy Sci-Fi",
+          "type": "string"
+        },
+        "mpaa": {
+          "example": "PG-13",
+          "type": "string"
+        },
+        "opening": {
+          "example": 89160860,
+          "type": "integer"
+        },
+        "opening_raw": {
+          "example": "$89,160,860",
+          "type": "string"
+        },
+        "opening_theaters": {
+          "example": 3800,
+          "type": "integer"
+        },
+        "release_date": {
+          "example": "Dec 19, 2025 - Apr 16, 2026",
+          "type": "string"
+        },
+        "running_time": {
+          "example": "3 hr 17 min",
+          "type": "string"
+        },
+        "widest_release": {
+          "example": 3835,
+          "type": "integer"
+        },
+        "widest_release_raw": {
+          "example": "3,835 theaters",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ShowdownRelease": {
+      "properties": {
+        "close_date": {
+          "description": "Date the release left theaters, as shown on the showdown page.",
+          "example": "Jan 7, 2016",
+          "type": "string"
+        },
+        "distributor": {
+          "description": "Studio or distributor handling the release.",
+          "example": "Warner Bros.",
+          "type": "string"
+        },
+        "domestic_gross": {
+          "description": "Domestic gross of the release, in US dollars.",
+          "example": 75764672,
+          "type": "integer"
+        },
+        "domestic_gross_raw": {
+          "description": "Domestic gross, as Box Office Mojo displays it, for example `$75,764,672`.",
+          "example": "$75,764,672",
+          "type": "string"
+        },
+        "domestic_share": {
+          "description": "Domestic gross as a fraction of worldwide gross (0.389 is 38.9%).",
+          "example": 0.389,
+          "type": "number"
+        },
+        "foreign_gross": {
+          "description": "Foreign gross of the release, in US dollars.",
+          "example": 119000000,
+          "type": "integer"
+        },
+        "foreign_gross_raw": {
+          "description": "Foreign gross, as Box Office Mojo displays it, for example `$119,000,000`.",
+          "example": "$119,000,000",
+          "type": "string"
+        },
+        "foreign_share": {
+          "description": "Foreign gross as a fraction of worldwide gross (0.611 is 61.1%).",
+          "example": 0.611,
+          "type": "number"
+        },
+        "genre": {
+          "description": "Genre label shown for the release, for example `Comedy Drama`.",
+          "example": "Comedy Drama",
+          "type": "string"
+        },
+        "gross_to_date": {
+          "description": "Gross of the release to date, in US dollars.",
+          "example": 75764672,
+          "type": "integer"
+        },
+        "gross_to_date_raw": {
+          "description": "Gross to date, as Box Office Mojo displays it, for example `$75,764,672`.",
+          "example": "$75,764,672",
+          "type": "string"
+        },
+        "mpa_rating": {
+          "description": "MPA rating of the release, for example `PG-13`.",
+          "example": "PG-13",
+          "type": "string"
+        },
+        "opening_share": {
+          "description": "Opening weekend gross as a fraction of total gross (0.234 is 23.4%).",
+          "example": 0.234,
+          "type": "number"
+        },
+        "opening_weekend": {
+          "description": "Opening weekend gross, in US dollars.",
+          "example": 17728313,
+          "type": "integer"
+        },
+        "opening_weekend_raw": {
+          "description": "Opening weekend gross, as Box Office Mojo displays it, for example `$17,728,313`.",
+          "example": "$17,728,313",
+          "type": "string"
+        },
+        "production_budget": {
+          "description": "Production budget of the release, in US dollars.",
+          "example": 35000000,
+          "type": "integer"
+        },
+        "production_budget_raw": {
+          "description": "Production budget, as Box Office Mojo displays it, for example `$35,000,000`.",
+          "example": "$35,000,000",
+          "type": "string"
+        },
+        "release": {
+          "description": "Release name as shown on the showdown page.",
+          "example": "The Intern",
+          "type": "string"
+        },
+        "release_date": {
+          "description": "Release date as shown on the showdown page, for example `Sep 25, 2015`.",
+          "example": "Sep 25, 2015",
+          "type": "string"
+        },
+        "release_path": {
+          "description": "Path of the release page on Box Office Mojo, for example `/release/rl861570561/`.",
+          "example": "/release/rl861570561/",
+          "type": "string"
+        },
+        "release_url": {
+          "description": "Full URL of the release page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/release/rl861570561/",
+          "type": "string"
+        },
+        "running_time": {
+          "description": "Running time as shown, for example `2 hr 1 min`.",
+          "example": "2 hr 1 min",
+          "type": "string"
+        },
+        "weekends_at_number_one": {
+          "description": "Number of weekends the release ranked first on the domestic weekend chart.",
+          "example": 0,
+          "type": "integer"
+        },
+        "weekends_in_top_ten": {
+          "description": "Number of weekends the release ranked in the top ten of the domestic weekend chart.",
+          "example": 6,
+          "type": "integer"
+        },
+        "widest_release": {
+          "description": "Largest number of theaters the release played in at once.",
+          "example": 3320,
+          "type": "integer"
+        },
+        "worldwide_gross": {
+          "description": "Worldwide gross of the release, in US dollars.",
+          "example": 194764672,
+          "type": "integer"
+        },
+        "worldwide_gross_raw": {
+          "description": "Worldwide gross, as Box Office Mojo displays it, for example `$194,764,672`.",
+          "example": "$194,764,672",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ShowdownResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "name": {
+          "description": "Showdown name, for example `12 Years of Nancy Meyers`.",
+          "example": "12 Years of Nancy Meyers",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path of the showdown page on Box Office Mojo, for example `/showdown/sd943519236/`.",
+          "example": "/showdown/sd943519236/",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "releases": {
+          "description": "Releases compared in the showdown, one item per release.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.ShowdownRelease"
+          },
+          "type": "array"
+        },
+        "showdown_id": {
+          "description": "Box Office Mojo showdown id, starting with `sd`.",
+          "example": "sd943519236",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/showdown/sd943519236/",
+          "type": "string"
+        },
+        "summary": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/boxofficemojo.ShowdownSummary"
+            }
+          ],
+          "description": "Totals and leaders computed across the releases in the showdown."
+        },
+        "url": {
+          "description": "Full URL of the showdown page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/showdown/sd943519236/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ShowdownRow": {
+      "properties": {
+        "name": {
+          "description": "Showdown name, for example `12 Years of Nancy Meyers`.",
+          "example": "12 Years of Nancy Meyers",
+          "type": "string"
+        },
+        "num_releases": {
+          "description": "Number of releases compared in the showdown.",
+          "example": 4,
+          "type": "integer"
+        },
+        "path": {
+          "description": "Path of the showdown page on Box Office Mojo, for example `/showdown/sd943519236/`.",
+          "example": "/showdown/sd943519236/",
+          "type": "string"
+        },
+        "showdown_id": {
+          "description": "Box Office Mojo showdown id, starting with `sd`. Use it with the showdown endpoint.",
+          "example": "sd943519236",
+          "type": "string"
+        },
+        "top_release": {
+          "description": "Release with the highest gross in the showdown.",
+          "example": "Something's Gotta Give",
+          "type": "string"
+        },
+        "top_release_gross": {
+          "description": "Gross of the top release, in US dollars.",
+          "example": 124728738,
+          "type": "integer"
+        },
+        "top_release_gross_raw": {
+          "description": "Gross of the top release, as Box Office Mojo displays it, for example `$124,728,738`.",
+          "example": "$124,728,738",
+          "type": "string"
+        },
+        "top_release_path": {
+          "description": "Path of the top release's page on Box Office Mojo.",
+          "example": "/release/rl1299219969/",
+          "type": "string"
+        },
+        "top_release_url": {
+          "description": "Full URL of the top release's page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/release/rl1299219969/",
+          "type": "string"
+        },
+        "total_gross": {
+          "description": "Combined gross of all releases in the showdown, in US dollars.",
+          "example": 376453634,
+          "type": "integer"
+        },
+        "total_gross_raw": {
+          "description": "Combined gross of the showdown, as Box Office Mojo displays it, for example `$376,453,634`.",
+          "example": "$376,453,634",
+          "type": "string"
+        },
+        "url": {
+          "description": "Full URL of the showdown page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/showdown/sd943519236/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ShowdownSummary": {
+      "properties": {
+        "highest_opening_release": {
+          "description": "Release with the highest opening weekend gross in the showdown.",
+          "example": "It's Complicated",
+          "type": "string"
+        },
+        "highest_opening_weekend": {
+          "description": "Opening weekend gross of that release, in US dollars.",
+          "example": 22100820,
+          "type": "integer"
+        },
+        "release_count": {
+          "description": "Number of releases in the showdown.",
+          "example": 4,
+          "type": "integer"
+        },
+        "top_domestic_gross": {
+          "description": "Domestic gross of the top domestic release, in US dollars.",
+          "example": 124728738,
+          "type": "integer"
+        },
+        "top_domestic_release": {
+          "description": "Release with the highest domestic gross in the showdown.",
+          "example": "Something's Gotta Give",
+          "type": "string"
+        },
+        "top_worldwide_gross": {
+          "description": "Worldwide gross of the top worldwide release, in US dollars.",
+          "example": 265328738,
+          "type": "integer"
+        },
+        "top_worldwide_release": {
+          "description": "Release with the highest worldwide gross in the showdown.",
+          "example": "Something's Gotta Give",
+          "type": "string"
+        },
+        "total_domestic_gross": {
+          "description": "Combined domestic gross of the releases in the showdown, in US dollars.",
+          "example": 376453634,
+          "type": "integer"
+        },
+        "total_worldwide_gross": {
+          "description": "Combined worldwide gross of the releases in the showdown, in US dollars.",
+          "example": 884396662,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.ShowdownsResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "description": "Showdowns listed on Box Office Mojo, one item per showdown.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.ShowdownRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/showdown/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.TaxonomyDetailResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "has_more": {
+          "description": "HasMore is true when this page returned a full page of rows (100), so a\nhigher offset may return additional results. Box Office Mojo's taxonomy\ndetail pages paginate at 100 rows/page with no total-count marker, so\nthis is a page-size heuristic, not an exact \"more data exists\" signal.",
+          "example": false,
+          "type": "boolean"
+        },
+        "id": {
+          "description": "Box Office Mojo id of the franchise, brand or genre.",
+          "example": "fr541495045",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Type of group: `franchise`, `brand` or `genre`.",
+          "example": "franchise",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the franchise, brand or genre.",
+          "example": "Marvel Cinematic Universe",
+          "type": "string"
+        },
+        "offset": {
+          "description": "Number of rows skipped before this page.",
+          "example": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "Path of the group's page on Box Office Mojo, for example `/franchise/fr541495045/`.",
+          "example": "/franchise/fr541495045/",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "description": "Releases in the group on this page, one item per release.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.TaxonomyMovieRow"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "description": "Sort order applied: `grossToDate`, `maxNumTheaters`, `openingWeekendGross`, `openingNumTheaters` or `releaseDate`.",
+          "example": "grossToDate",
+          "type": "string"
+        },
+        "sort_dir": {
+          "description": "Sort direction applied: `asc` or `desc`.",
+          "example": "desc",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/franchise/fr541495045/",
+          "type": "string"
+        },
+        "summary": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/boxofficemojo.TaxonomySummary"
+            }
+          ],
+          "description": "Totals and leaders computed across the releases returned on this page."
+        },
+        "url": {
+          "description": "Full URL of the group's page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/franchise/fr541495045/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.TaxonomyListResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Type of group listed: `franchise`, `brand` or `genre`.",
+          "example": "franchise",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "description": "Groups on the chart, one item per franchise, brand or genre.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.TaxonomyListRow"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "description": "Sort order applied: `totalGross`, `numReleases`, `numTitles` or `grossToDate`.",
+          "example": "grossToDate",
+          "type": "string"
+        },
+        "sort_dir": {
+          "description": "Sort direction applied: `asc` or `desc`.",
+          "example": "desc",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/franchise/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.TaxonomyListRow": {
+      "properties": {
+        "id": {
+          "description": "Box Office Mojo id of the franchise, brand or genre. Use it with the matching detail endpoint.",
+          "example": "fr541495045",
+          "type": "string"
+        },
+        "lifetime_gross": {
+          "description": "Lifetime gross of all releases in the group, in US dollars.",
+          "example": 12345678901,
+          "type": "integer"
+        },
+        "lifetime_gross_raw": {
+          "description": "Lifetime gross of the group, as Box Office Mojo displays it, for example `$12,345,678,901`.",
+          "example": "$12,345,678,901",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the franchise, brand or genre.",
+          "example": "Marvel Cinematic Universe",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path of the group's page on Box Office Mojo, for example `/franchise/fr541495045/`.",
+          "example": "/franchise/fr541495045/",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position on the chart.",
+          "example": 1,
+          "type": "integer"
+        },
+        "releases": {
+          "description": "Number of releases in the group (titles for genres).",
+          "example": 37,
+          "type": "integer"
+        },
+        "top_release": {
+          "description": "Name of the group's number one release, on the chart layout that lists it (the `#1 Release` column).",
+          "example": "Avengers: Endgame",
+          "type": "string"
+        },
+        "top_release_gross": {
+          "description": "Lifetime gross of the number one release in US dollars, on the chart layout that lists it.",
+          "example": 858373000,
+          "type": "integer"
+        },
+        "top_release_gross_raw": {
+          "description": "Lifetime gross of the number one release as Box Office Mojo displays it, for example `$858,373,000`.",
+          "example": "$858,373,000",
+          "type": "string"
+        },
+        "url": {
+          "description": "Full URL of the group's page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/franchise/fr541495045/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.TaxonomyMovieRow": {
+      "properties": {
+        "distributor": {
+          "description": "Studio or distributor handling the release.",
+          "example": "Walt Disney Studios Motion Pictures",
+          "type": "string"
+        },
+        "lifetime_gross": {
+          "description": "Lifetime gross of the release, in US dollars.",
+          "example": 623357910,
+          "type": "integer"
+        },
+        "lifetime_gross_raw": {
+          "description": "Lifetime gross, as Box Office Mojo displays it, for example `$623,357,910`.",
+          "example": "$623,357,910",
+          "type": "string"
+        },
+        "max_theaters": {
+          "description": "Largest number of theaters the release played in.",
+          "example": 4349,
+          "type": "integer"
+        },
+        "open_theaters": {
+          "description": "Number of theaters the release opened in.",
+          "example": 4349,
+          "type": "integer"
+        },
+        "opening": {
+          "description": "Opening gross of the release, in US dollars.",
+          "example": 207438708,
+          "type": "integer"
+        },
+        "opening_raw": {
+          "description": "Opening gross, as Box Office Mojo displays it, for example `$207,438,708`.",
+          "example": "$207,438,708",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position within the group.",
+          "example": 1,
+          "type": "integer"
+        },
+        "release": {
+          "description": "Release name as shown on the group page.",
+          "example": "The Avengers",
+          "type": "string"
+        },
+        "release_date": {
+          "description": "Release date as shown, for example `May 4, 2012`.",
+          "example": "May 4, 2012",
+          "type": "string"
+        },
+        "release_id": {
+          "description": "Live franchise/brand/genre detail pages often link /release/rl…/ instead of /title/tt….",
+          "example": "rl3059975681",
+          "type": "string"
+        },
+        "release_note": {
+          "description": "ReleaseNote carries the secondary label Box Office Mojo renders under the\nrelease name to distinguish one release of a film from another — e.g.\n\"2022 Re-release\", \"2010 Special Edition\", \"2012 3D Release\". A film with\nre-releases appears as several rows sharing one title but differing here.",
+          "example": "2022 Re-release",
+          "type": "string"
+        },
+        "release_path": {
+          "description": "Path of the release page on Box Office Mojo, for example `/release/rl3059975681/`.",
+          "example": "/release/rl3059975681/",
+          "type": "string"
+        },
+        "release_url": {
+          "description": "Full URL of the release page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/release/rl3059975681/",
+          "type": "string"
+        },
+        "title_id": {
+          "description": "Title id of the film, starting with `tt`, when the page links to a title.",
+          "example": "tt0848228",
+          "type": "string"
+        },
+        "title_path": {
+          "description": "Path of the title page on Box Office Mojo, when the page links to one.",
+          "example": "/title/tt0848228/",
+          "type": "string"
+        },
+        "title_url": {
+          "description": "Full URL of the title page on Box Office Mojo, when the page links to one.",
+          "example": "https://www.boxofficemojo.com/title/tt0848228/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.TaxonomySummary": {
+      "properties": {
+        "movie_count": {
+          "description": "Number of releases in `results` on this page.",
+          "example": 37,
+          "type": "integer"
+        },
+        "top_distributor": {
+          "description": "Distributor with the most releases in `results`.",
+          "example": "Walt Disney Studios Motion Pictures",
+          "type": "string"
+        },
+        "top_release": {
+          "description": "Release with the highest lifetime gross in `results`.",
+          "example": "The Avengers",
+          "type": "string"
+        },
+        "top_release_gross": {
+          "description": "Lifetime gross of the top release, in US dollars.",
+          "example": 623357910,
+          "type": "integer"
+        },
+        "total_gross": {
+          "description": "Combined lifetime gross of the releases in `results`, in US dollars.",
+          "example": 12345678901,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.TitleResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "market_grosses": {
+          "description": "Lifetime gross per market, grouped by region.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.MarketGrossTable"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "Path of the title page on Box Office Mojo, for example `/title/tt0499549/`.",
+          "example": "/title/tt0499549/",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "release_groups": {
+          "description": "Release groups of the title, such as the original release and re-releases.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.ReleaseGroup"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/title/tt0499549/",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title name as shown on Box Office Mojo.",
+          "example": "Avatar",
+          "type": "string"
+        },
+        "title_id": {
+          "description": "Title id of the film, starting with `tt`.",
+          "example": "tt0499549",
+          "type": "string"
+        },
+        "url": {
+          "description": "Full URL of the title page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/title/tt0499549/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.WeekendDistributorResponse": {
+      "properties": {
+        "date_range": {
+          "example": "December 26-28, 2025",
+          "type": "string"
+        },
+        "fetched_at": {
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.WeekendDistributorRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "example": "https://www.boxofficemojo.com/weekend/2025W52/by-distributor/",
+          "type": "string"
+        },
+        "week": {
+          "example": 52,
+          "type": "integer"
+        },
+        "year": {
+          "example": 2025,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.WeekendDistributorRow": {
+      "properties": {
+        "change_percent": {
+          "example": -0.315,
+          "type": "number"
+        },
+        "distributor": {
+          "example": "20th Century Studios",
+          "type": "string"
+        },
+        "gross_share": {
+          "example": 0.727,
+          "type": "number"
+        },
+        "last_week_rank": {
+          "example": 1,
+          "type": "integer"
+        },
+        "rank": {
+          "example": 1,
+          "type": "integer"
+        },
+        "releases": {
+          "example": 7,
+          "type": "integer"
+        },
+        "share": {
+          "example": 0.521,
+          "type": "number"
+        },
+        "top_release": {
+          "example": "Avatar: Fire and Ash",
+          "type": "string"
+        },
+        "top_release_path": {
+          "example": "/release/rl3389031937/",
+          "type": "string"
+        },
+        "top_release_url": {
+          "example": "https://www.boxofficemojo.com/release/rl3389031937/",
+          "type": "string"
+        },
+        "total_gross": {
+          "example": 86754431,
+          "type": "integer"
+        },
+        "total_gross_raw": {
+          "example": "$86,754,431",
+          "type": "string"
+        },
+        "week_in_release": {
+          "example": 2,
+          "type": "integer"
+        },
+        "weekend_gross": {
+          "example": 63087667,
+          "type": "integer"
+        },
+        "weekend_gross_raw": {
+          "example": "$63,087,667",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.WeekendEstimateRow": {
+      "properties": {
+        "actual_gross": {
+          "description": "Actual weekend gross, in US dollars.",
+          "example": 63087667,
+          "type": "integer"
+        },
+        "actual_gross_raw": {
+          "description": "Actual weekend gross, as Box Office Mojo displays it, for example `$63,087,667`.",
+          "example": "$63,087,667",
+          "type": "string"
+        },
+        "actual_rank": {
+          "description": "Position on the chart once actual figures were reported.",
+          "example": 1,
+          "type": "integer"
+        },
+        "actual_total": {
+          "description": "Actual domestic gross to date, in US dollars.",
+          "example": 216914790,
+          "type": "integer"
+        },
+        "actual_total_raw": {
+          "description": "Actual domestic gross to date, as Box Office Mojo displays it, for example `$216,914,790`.",
+          "example": "$216,914,790",
+          "type": "string"
+        },
+        "distributor": {
+          "description": "Studio or distributor handling the release.",
+          "example": "20th Century Studios",
+          "type": "string"
+        },
+        "estimated_gross": {
+          "description": "Estimated weekend gross, in US dollars.",
+          "example": 62000000,
+          "type": "integer"
+        },
+        "estimated_gross_raw": {
+          "description": "Estimated weekend gross, as Box Office Mojo displays it, for example `$62,000,000`.",
+          "example": "$62,000,000",
+          "type": "string"
+        },
+        "estimated_rank": {
+          "description": "Position on the chart by estimated weekend gross.",
+          "example": 1,
+          "type": "integer"
+        },
+        "estimated_total": {
+          "description": "Estimated domestic gross to date, in US dollars.",
+          "example": 215000000,
+          "type": "integer"
+        },
+        "estimated_total_raw": {
+          "description": "Estimated domestic gross to date, as Box Office Mojo displays it, for example `$215,000,000`.",
+          "example": "$215,000,000",
+          "type": "string"
+        },
+        "gross_diff": {
+          "description": "Actual weekend gross minus estimated weekend gross, in US dollars.",
+          "example": 1087667,
+          "type": "integer"
+        },
+        "gross_diff_percent": {
+          "description": "Gross difference as a fraction (0.018 is 1.8%).",
+          "example": 0.018,
+          "type": "number"
+        },
+        "gross_diff_raw": {
+          "description": "Gross difference, as Box Office Mojo displays it, for example `$1,087,667`.",
+          "example": "$1,087,667",
+          "type": "string"
+        },
+        "rank_diff": {
+          "description": "Difference between the estimated rank and the actual rank.",
+          "example": 0,
+          "type": "integer"
+        },
+        "release": {
+          "description": "Release name as shown on the estimates chart.",
+          "example": "Avatar: Fire and Ash",
+          "type": "string"
+        },
+        "release_path": {
+          "description": "Path of the release page on Box Office Mojo, for example `/release/rl3389031937/`.",
+          "example": "/release/rl3389031937/",
+          "type": "string"
+        },
+        "release_url": {
+          "description": "Full URL of the release page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/release/rl3389031937/",
+          "type": "string"
+        },
+        "theaters": {
+          "description": "Number of theaters showing the release that weekend.",
+          "example": 3800,
+          "type": "integer"
+        },
+        "weekend_in_release": {
+          "description": "Weekend number of the release's run, as shown in the Weekend column.",
+          "example": 2,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.WeekendEstimatesResponse": {
+      "properties": {
+        "date_range": {
+          "description": "Weekend dates, for example `December 26-28, 2025`.",
+          "example": "December 26-28, 2025",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "description": "Rows comparing estimated and actual weekend figures, one per release.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.WeekendEstimateRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/weekend/2025W52/estimates/",
+          "type": "string"
+        },
+        "week": {
+          "description": "Week number of the requested weekend within the year.",
+          "example": 52,
+          "type": "integer"
+        },
+        "year": {
+          "description": "Year of the requested weekend.",
+          "example": 2025,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.WorldwideYearResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`; the values come from Box Office Mojo's public pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "description": "Rows of the worldwide yearly chart, one per release group, in chart order.",
+          "items": {
+            "$ref": "#/definitions/boxofficemojo.WorldwideYearRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL of the Box Office Mojo page the data was read from.",
+          "example": "https://www.boxofficemojo.com/year/world/2025/",
+          "type": "string"
+        },
+        "year": {
+          "description": "Year of the chart.",
+          "example": 2025,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.WorldwideYearRow": {
+      "properties": {
+        "domestic": {
+          "description": "Domestic gross of the release group, in US dollars.",
+          "example": 23308176,
+          "type": "integer"
+        },
+        "domestic_raw": {
+          "description": "Domestic gross, as Box Office Mojo displays it, for example `$23,308,176`.",
+          "example": "$23,308,176",
+          "type": "string"
+        },
+        "domestic_share": {
+          "description": "Domestic gross as a fraction of worldwide gross (0.01 is 1%).",
+          "example": 0.01,
+          "type": "number"
+        },
+        "foreign": {
+          "description": "Foreign gross of the release group, in US dollars.",
+          "example": 2244138194,
+          "type": "integer"
+        },
+        "foreign_raw": {
+          "description": "Foreign gross, as Box Office Mojo displays it, for example `$2,244,138,194`.",
+          "example": "$2,244,138,194",
+          "type": "string"
+        },
+        "foreign_share": {
+          "description": "Foreign gross as a fraction of worldwide gross (0.99 is 99%).",
+          "example": 0.99,
+          "type": "number"
+        },
+        "rank": {
+          "description": "Position on the worldwide yearly chart.",
+          "example": 1,
+          "type": "integer"
+        },
+        "release_group": {
+          "description": "Release group name as shown on the chart.",
+          "example": "Ne Zha 2",
+          "type": "string"
+        },
+        "release_group_id": {
+          "description": "Box Office Mojo release group id, starting with `gr`. Use it with the release group endpoint.",
+          "example": "gr2474856965",
+          "type": "string"
+        },
+        "release_group_path": {
+          "description": "Path of the release group page on Box Office Mojo, for example `/releasegroup/gr2474856965/`.",
+          "example": "/releasegroup/gr2474856965/",
+          "type": "string"
+        },
+        "release_group_url": {
+          "description": "Full URL of the release group page on Box Office Mojo.",
+          "example": "https://www.boxofficemojo.com/releasegroup/gr2474856965/",
+          "type": "string"
+        },
+        "title_id": {
+          "description": "Title id of the film, starting with `tt`, when the chart links to a title.",
+          "example": "tt34956443",
+          "type": "string"
+        },
+        "title_path": {
+          "description": "Path of the title page on Box Office Mojo, when the chart links to one.",
+          "example": "/title/tt34956443/",
+          "type": "string"
+        },
+        "title_url": {
+          "description": "Full URL of the title page on Box Office Mojo, when the chart links to one.",
+          "example": "https://www.boxofficemojo.com/title/tt34956443/",
+          "type": "string"
+        },
+        "worldwide": {
+          "description": "Worldwide gross of the release group, in US dollars.",
+          "example": 2267446370,
+          "type": "integer"
+        },
+        "worldwide_raw": {
+          "description": "Worldwide gross, as Box Office Mojo displays it, for example `$2,267,446,370`.",
+          "example": "$2,267,446,370",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.calendarChangesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.CalendarChangesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.calendarDateResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.CalendarDateResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.calendarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.CalendarResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.domesticDateResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.DomesticDateResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.domesticWeekendResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.DomesticWeekendResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.domesticYearResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.DomesticYearResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.lifetimeGrossesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.LifetimeGrossesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.releaseGroupResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.ReleaseGroupResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.releaseResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.ReleaseResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.showdownResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.ShowdownResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.showdownsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.ShowdownsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.taxonomyDetailResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.TaxonomyDetailResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.taxonomyListResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.TaxonomyListResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.titleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.TitleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.weekendDistributorResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.WeekendDistributorResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.weekendEstimatesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.WeekendEstimatesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boxofficemojo.worldwideYearResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/boxofficemojo.WorldwideYearResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/boxofficemojo/brand": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns release rows from a Box Office Mojo brand page. Pass exactly one of `id`, `path`, or `url`.",
+        "operationId": "boxofficemojo-brand",
+        "parameters": [
+          {
+            "description": "Box Office Mojo brand id",
+            "in": "query",
+            "name": "id",
+            "type": "string",
+            "x-example": "bn3732077058"
+          },
+          {
+            "description": "Box Office Mojo brand path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/brand/bn3732077058/"
+          },
+          {
+            "description": "Absolute https://www.boxofficemojo.com brand URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.boxofficemojo.com/brand/bn3732077058/"
+          },
+          {
+            "description": "Sort field",
+            "enum": [
+              "grossToDate",
+              "maxNumTheaters",
+              "openingWeekendGross",
+              "openingNumTheaters",
+              "releaseDate"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sortDir",
+            "type": "string"
+          },
+          {
+            "description": "Row offset for pagination (page size 100)",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.taxonomyDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo brand detail",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/brands": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Box Office Mojo's brand chart, ranked, with each brand's `name`, `id`, `path`, `url`, release count and lifetime gross (an integer in `lifetime_gross`, the displayed text in `lifetime_gross_raw`). Reorder with `sort` (`totalGross`, `numReleases` or `grossToDate`) and `sortDir` (`asc` or `desc`); they are echoed back only when applied.",
+        "operationId": "boxofficemojo-brands",
+        "parameters": [
+          {
+            "description": "Sort field",
+            "enum": [
+              "totalGross",
+              "numReleases",
+              "grossToDate"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sortDir",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.taxonomyListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo brand chart",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/calendar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Box Office Mojo's domestic release schedule for one month, grouped by date. `year` (1921 to 2100) and `month` (1 to 12) are both required. Each release has its title, `release_url`, `distributor`, `scale`, `genres`, `cast` and poster image URLs when present.",
+        "operationId": "boxofficemojo-calendar",
+        "parameters": [
+          {
+            "description": "Calendar year, from 1921 through 2100",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "type": "integer",
+            "x-example": 2026
+          },
+          {
+            "description": "Calendar month, 1 through 12",
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "type": "integer",
+            "x-example": 9
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.calendarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo domestic release schedule",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/calendar/changes": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Box Office Mojo's list of changes to the domestic release schedule, grouped by change date. `offset` pages through the list in steps of 30, from 0 to 780. Each change has the release, `distributor`, `scale`, `old_date` and `new_date`, and `range` shows the position in the list.",
+        "operationId": "boxofficemojo-calendar-changes",
+        "parameters": [
+          {
+            "description": "Changes page offset. Allowed values: 0, 30, 60, ... 780",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.calendarChangesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo domestic release schedule changes",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/calendar/date": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the releases scheduled on one date in Box Office Mojo's domestic release schedule. `date` is required, in `YYYY-MM-DD` form. Each release has its title, `release_url`, `distributor`, `scale`, `genres`, `cast` and poster image URLs when present. A date with no scheduled releases returns a not-found error.",
+        "operationId": "boxofficemojo-calendar-date",
+        "parameters": [
+          {
+            "description": "Calendar date in YYYY-MM-DD format",
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "type": "string",
+            "x-example": "2026-09-04"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.calendarDateResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo domestic release schedule date",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/date/domestic": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns rows from Box Office Mojo's domestic daily chart. Empty upstream daily pages return a typed not-found error rather than an empty success.",
+        "operationId": "boxofficemojo-date-domestic",
+        "parameters": [
+          {
+            "description": "Domestic box office date in YYYY-MM-DD format",
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "type": "string",
+            "x-example": "2025-12-25"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.domesticDateResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo domestic daily box office",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/franchise": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns release rows from a Box Office Mojo franchise page. Pass exactly one of `id`, `path`, or `url`.",
+        "operationId": "boxofficemojo-franchise",
+        "parameters": [
+          {
+            "description": "Box Office Mojo franchise id",
+            "in": "query",
+            "name": "id",
+            "type": "string",
+            "x-example": "fr541495045"
+          },
+          {
+            "description": "Box Office Mojo franchise path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/franchise/fr541495045/"
+          },
+          {
+            "description": "Absolute https://www.boxofficemojo.com franchise URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.boxofficemojo.com/franchise/fr541495045/"
+          },
+          {
+            "description": "Sort field",
+            "enum": [
+              "grossToDate",
+              "maxNumTheaters",
+              "openingWeekendGross",
+              "openingNumTheaters",
+              "releaseDate"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sortDir",
+            "type": "string"
+          },
+          {
+            "description": "Row offset for pagination (page size 100)",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.taxonomyDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo franchise detail",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/franchises": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Box Office Mojo's franchise chart, ranked, with each franchise's `name`, `id`, `path`, `url`, release count and lifetime gross (an integer in `lifetime_gross`, the displayed text in `lifetime_gross_raw`). Reorder with `sort` (`totalGross`, `numReleases` or `grossToDate`) and `sortDir` (`asc` or `desc`); they are echoed back only when applied.",
+        "operationId": "boxofficemojo-franchises",
+        "parameters": [
+          {
+            "description": "Sort field",
+            "enum": [
+              "totalGross",
+              "numReleases",
+              "grossToDate"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sortDir",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.taxonomyListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo franchise chart",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/genre": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns release rows from a Box Office Mojo genre page. Pass exactly one of `id`, `path`, or `url`.",
+        "operationId": "boxofficemojo-genre",
+        "parameters": [
+          {
+            "description": "Box Office Mojo genre id",
+            "in": "query",
+            "name": "id",
+            "type": "string",
+            "x-example": "sg3621777665"
+          },
+          {
+            "description": "Box Office Mojo genre path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/genre/sg3621777665/"
+          },
+          {
+            "description": "Absolute https://www.boxofficemojo.com genre URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.boxofficemojo.com/genre/sg3621777665/"
+          },
+          {
+            "description": "Sort field",
+            "enum": [
+              "grossToDate",
+              "maxNumTheaters",
+              "openingWeekendGross",
+              "openingNumTheaters",
+              "releaseDate"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sortDir",
+            "type": "string"
+          },
+          {
+            "description": "Row offset for pagination (page size 100)",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.taxonomyDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo genre detail",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/genres": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Box Office Mojo's genre chart, ranked, with each genre's `name`, `id`, `path`, `url`, release count and lifetime gross (an integer in `lifetime_gross`, the displayed text in `lifetime_gross_raw`). Reorder with `sort` (`totalGross`, `numTitles` or `grossToDate`) and `sortDir` (`asc` or `desc`); they are echoed back only when applied.",
+        "operationId": "boxofficemojo-genres",
+        "parameters": [
+          {
+            "description": "Sort field",
+            "enum": [
+              "totalGross",
+              "numTitles",
+              "grossToDate"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sortDir",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.taxonomyListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo genre chart",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/lifetime-grosses": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of Box Office Mojo's lifetime gross chart of movies. `area` is `worldwide` (default) or `domestic`, and `offset` pages in steps of 200 from 0 to 800. Each row has `rank`, `title`, `title_id`, `year` and `lifetime_gross` as an integer, with the displayed text in `lifetime_gross_raw`.",
+        "operationId": "boxofficemojo-lifetime-grosses",
+        "parameters": [
+          {
+            "description": "Chart area. Allowed values: worldwide, domestic",
+            "enum": [
+              "worldwide",
+              "domestic"
+            ],
+            "in": "query",
+            "name": "area",
+            "type": "string",
+            "x-example": "worldwide"
+          },
+          {
+            "description": "Chart page offset. Allowed values: 0, 200, 400, 600, 800",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.lifetimeGrossesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo lifetime gross chart",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/release": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Box Office Mojo release summary fields and domestic daily rows from a release page. Pass exactly one of `id`, `path`, or `url`.",
+        "operationId": "boxofficemojo-release",
+        "parameters": [
+          {
+            "description": "Box Office Mojo release id",
+            "in": "query",
+            "name": "id",
+            "type": "string",
+            "x-example": "rl3389031937"
+          },
+          {
+            "description": "Box Office Mojo release path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/release/rl3389031937/"
+          },
+          {
+            "description": "Absolute https://www.boxofficemojo.com release URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.boxofficemojo.com/release/rl3389031937/"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.releaseResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo release detail",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/release-group": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns market release rows grouped by region from a Box Office Mojo release-group page. Pass exactly one of `id`, `path`, or `url`.",
+        "operationId": "boxofficemojo-release-group",
+        "parameters": [
+          {
+            "description": "Box Office Mojo release-group id",
+            "in": "query",
+            "name": "id",
+            "type": "string",
+            "x-example": "gr3486798341"
+          },
+          {
+            "description": "Box Office Mojo release-group path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/releasegroup/gr3486798341/"
+          },
+          {
+            "description": "Absolute https://www.boxofficemojo.com release-group URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.boxofficemojo.com/releasegroup/gr3486798341/"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.releaseGroupResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo release group detail",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/showdown": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns release comparison metrics from a Box Office Mojo showdown page. Pass exactly one of `id`, `path`, or `url`.",
+        "operationId": "boxofficemojo-showdown",
+        "parameters": [
+          {
+            "description": "Box Office Mojo showdown id",
+            "in": "query",
+            "name": "id",
+            "type": "string",
+            "x-example": "sd943519236"
+          },
+          {
+            "description": "Box Office Mojo showdown path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/showdown/sd943519236/"
+          },
+          {
+            "description": "Absolute https://www.boxofficemojo.com showdown URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.boxofficemojo.com/showdown/sd943519236/"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.showdownResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo showdown detail",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/showdowns": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Box Office Mojo's showdowns, which compare groups of movies. Each row has the showdown `name`, `showdown_id`, `path`, `url`, `num_releases`, `total_gross` and the `top_release` with its gross, when Box Office Mojo shows them. Takes no parameters.",
+        "operationId": "boxofficemojo-showdowns",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.showdownsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo showdowns",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/title": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Box Office Mojo title release-group and market-gross tables from a title page. Pass exactly one of `id`, `path`, or `url`.",
+        "operationId": "boxofficemojo-title",
+        "parameters": [
+          {
+            "description": "Box Office Mojo title id",
+            "in": "query",
+            "name": "id",
+            "type": "string",
+            "x-example": "tt0499549"
+          },
+          {
+            "description": "Box Office Mojo title path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/title/tt0499549/"
+          },
+          {
+            "description": "Absolute https://www.boxofficemojo.com title URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.boxofficemojo.com/title/tt0499549/"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.titleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo title detail",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/weekend/domestic": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns rows from Box Office Mojo's domestic weekend chart. Empty upstream weekend pages return a typed not-found error rather than an empty success.",
+        "operationId": "boxofficemojo-weekend-domestic",
+        "parameters": [
+          {
+            "description": "Domestic weekend year, from 1982 through 2100",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "type": "integer",
+            "x-example": 2025
+          },
+          {
+            "description": "Weekend number, 1 through 53",
+            "in": "query",
+            "name": "week",
+            "required": true,
+            "type": "integer",
+            "x-example": 52
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.domesticWeekendResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo domestic weekend box office",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/weekend/domestic/by-distributor": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns distributor rows from Box Office Mojo's domestic weekend by-distributor chart. Empty upstream weekend pages return a typed not-found error rather than an empty success.",
+        "operationId": "boxofficemojo-weekend-domestic-by-distributor",
+        "parameters": [
+          {
+            "description": "Domestic weekend year, from 1982 through 2100",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "type": "integer",
+            "x-example": 2025
+          },
+          {
+            "description": "Weekend number, 1 through 53",
+            "in": "query",
+            "name": "week",
+            "required": true,
+            "type": "integer",
+            "x-example": 52
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.weekendDistributorResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo domestic weekend by distributor",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/weekend/domestic/estimates": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns estimate-vs-actual rows from Box Office Mojo's domestic weekend estimates chart. Empty upstream weekend pages return a typed not-found error rather than an empty success.",
+        "operationId": "boxofficemojo-weekend-domestic-estimates",
+        "parameters": [
+          {
+            "description": "Domestic weekend year, from 1982 through 2100",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "type": "integer",
+            "x-example": 2025
+          },
+          {
+            "description": "Weekend number, 1 through 53",
+            "in": "query",
+            "name": "week",
+            "required": true,
+            "type": "integer",
+            "x-example": 52
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.weekendEstimatesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo domestic weekend estimates",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/year/domestic": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Box Office Mojo domestic box office chart for one year. `year` is required and runs from 1977 to 2100. Each row has `rank`, `release`, `release_date`, `distributor`, `theaters`, `gross`, `total_gross` and `new_this_year`, each gross also with its displayed text in a `_raw` field.",
+        "operationId": "boxofficemojo-year-domestic",
+        "parameters": [
+          {
+            "description": "Domestic box office year, from 1977 through 2100",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "type": "integer",
+            "x-example": 2025
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.domesticYearResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo domestic yearly box office",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    },
+    "/boxofficemojo/year/worldwide": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Box Office Mojo worldwide box office chart for one year. `year` is required and runs from 1977 to 2100. Each row is a release group with its `rank`, `worldwide`, `domestic` and `foreign` grosses, the domestic and foreign shares, and `title_id`; each gross also has its displayed text in a `_raw` field.",
+        "operationId": "boxofficemojo-year-worldwide",
+        "parameters": [
+          {
+            "description": "Box office year, from 1977 through 2100",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "type": "integer",
+            "x-example": 2025
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/boxofficemojo.worldwideYearResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Box Office Mojo worldwide yearly box office",
+        "tags": [
+          "boxofficemojo"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "boxofficemojo"
+    }
+  ]
+}

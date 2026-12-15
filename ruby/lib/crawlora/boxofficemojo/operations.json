@@ -1,0 +1,1180 @@
+{
+  "platform": "boxofficemojo",
+  "operationCount": 21,
+  "operationIds": [
+    "boxofficemojo-brand",
+    "boxofficemojo-brands",
+    "boxofficemojo-calendar",
+    "boxofficemojo-calendar-changes",
+    "boxofficemojo-calendar-date",
+    "boxofficemojo-date-domestic",
+    "boxofficemojo-franchise",
+    "boxofficemojo-franchises",
+    "boxofficemojo-genre",
+    "boxofficemojo-genres",
+    "boxofficemojo-lifetime-grosses",
+    "boxofficemojo-release",
+    "boxofficemojo-release-group",
+    "boxofficemojo-showdown",
+    "boxofficemojo-showdowns",
+    "boxofficemojo-title",
+    "boxofficemojo-weekend-domestic",
+    "boxofficemojo-weekend-domestic-by-distributor",
+    "boxofficemojo-weekend-domestic-estimates",
+    "boxofficemojo-year-domestic",
+    "boxofficemojo-year-worldwide"
+  ],
+  "methods": {
+    "brand": "boxofficemojo-brand",
+    "brands": "boxofficemojo-brands",
+    "calendar": "boxofficemojo-calendar",
+    "calendar_changes": "boxofficemojo-calendar-changes",
+    "calendar_date": "boxofficemojo-calendar-date",
+    "date_domestic": "boxofficemojo-date-domestic",
+    "franchise": "boxofficemojo-franchise",
+    "franchises": "boxofficemojo-franchises",
+    "genre": "boxofficemojo-genre",
+    "genres": "boxofficemojo-genres",
+    "lifetime_grosses": "boxofficemojo-lifetime-grosses",
+    "release": "boxofficemojo-release",
+    "release_group": "boxofficemojo-release-group",
+    "showdown": "boxofficemojo-showdown",
+    "showdowns": "boxofficemojo-showdowns",
+    "title": "boxofficemojo-title",
+    "weekend_domestic": "boxofficemojo-weekend-domestic",
+    "weekend_domestic_by_distributor": "boxofficemojo-weekend-domestic-by-distributor",
+    "weekend_domestic_estimates": "boxofficemojo-weekend-domestic-estimates",
+    "year_domestic": "boxofficemojo-year-domestic",
+    "year_worldwide": "boxofficemojo-year-worldwide"
+  },
+  "operations": {
+    "boxofficemojo-brand": {
+      "id": "boxofficemojo-brand",
+      "method": "GET",
+      "path": "/boxofficemojo/brand",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "grossToDate",
+            "maxNumTheaters",
+            "openingWeekendGross",
+            "openingNumTheaters",
+            "releaseDate"
+          ]
+        },
+        {
+          "name": "sortDir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Box Office Mojo brand id",
+          "in": "query",
+          "name": "id",
+          "type": "string",
+          "x-example": "bn3732077058"
+        },
+        {
+          "description": "Box Office Mojo brand path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/brand/bn3732077058/"
+        },
+        {
+          "description": "Absolute https://www.boxofficemojo.com brand URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.boxofficemojo.com/brand/bn3732077058/"
+        },
+        {
+          "description": "Sort field",
+          "enum": [
+            "grossToDate",
+            "maxNumTheaters",
+            "openingWeekendGross",
+            "openingNumTheaters",
+            "releaseDate"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Sort direction",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sortDir",
+          "type": "string"
+        },
+        {
+          "description": "Row offset for pagination (page size 100)",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-brands": {
+      "id": "boxofficemojo-brands",
+      "method": "GET",
+      "path": "/boxofficemojo/brands",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "totalGross",
+            "numReleases",
+            "grossToDate"
+          ]
+        },
+        {
+          "name": "sortDir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sort field",
+          "enum": [
+            "totalGross",
+            "numReleases",
+            "grossToDate"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Sort direction",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sortDir",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-calendar": {
+      "id": "boxofficemojo-calendar",
+      "method": "GET",
+      "path": "/boxofficemojo/calendar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Calendar year, from 1921 through 2100",
+          "in": "query",
+          "name": "year",
+          "required": true,
+          "type": "integer",
+          "x-example": 2026
+        },
+        {
+          "description": "Calendar month, 1 through 12",
+          "in": "query",
+          "name": "month",
+          "required": true,
+          "type": "integer",
+          "x-example": 9
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-calendar-changes": {
+      "id": "boxofficemojo-calendar-changes",
+      "method": "GET",
+      "path": "/boxofficemojo/calendar/changes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Changes page offset. Allowed values: 0, 30, 60, ... 780",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-calendar-date": {
+      "id": "boxofficemojo-calendar-date",
+      "method": "GET",
+      "path": "/boxofficemojo/calendar/date",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Calendar date in YYYY-MM-DD format",
+          "in": "query",
+          "name": "date",
+          "required": true,
+          "type": "string",
+          "x-example": "2026-09-04"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-date-domestic": {
+      "id": "boxofficemojo-date-domestic",
+      "method": "GET",
+      "path": "/boxofficemojo/date/domestic",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Domestic box office date in YYYY-MM-DD format",
+          "in": "query",
+          "name": "date",
+          "required": true,
+          "type": "string",
+          "x-example": "2025-12-25"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-franchise": {
+      "id": "boxofficemojo-franchise",
+      "method": "GET",
+      "path": "/boxofficemojo/franchise",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "grossToDate",
+            "maxNumTheaters",
+            "openingWeekendGross",
+            "openingNumTheaters",
+            "releaseDate"
+          ]
+        },
+        {
+          "name": "sortDir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Box Office Mojo franchise id",
+          "in": "query",
+          "name": "id",
+          "type": "string",
+          "x-example": "fr541495045"
+        },
+        {
+          "description": "Box Office Mojo franchise path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/franchise/fr541495045/"
+        },
+        {
+          "description": "Absolute https://www.boxofficemojo.com franchise URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.boxofficemojo.com/franchise/fr541495045/"
+        },
+        {
+          "description": "Sort field",
+          "enum": [
+            "grossToDate",
+            "maxNumTheaters",
+            "openingWeekendGross",
+            "openingNumTheaters",
+            "releaseDate"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Sort direction",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sortDir",
+          "type": "string"
+        },
+        {
+          "description": "Row offset for pagination (page size 100)",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-franchises": {
+      "id": "boxofficemojo-franchises",
+      "method": "GET",
+      "path": "/boxofficemojo/franchises",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "totalGross",
+            "numReleases",
+            "grossToDate"
+          ]
+        },
+        {
+          "name": "sortDir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sort field",
+          "enum": [
+            "totalGross",
+            "numReleases",
+            "grossToDate"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Sort direction",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sortDir",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-genre": {
+      "id": "boxofficemojo-genre",
+      "method": "GET",
+      "path": "/boxofficemojo/genre",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "grossToDate",
+            "maxNumTheaters",
+            "openingWeekendGross",
+            "openingNumTheaters",
+            "releaseDate"
+          ]
+        },
+        {
+          "name": "sortDir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Box Office Mojo genre id",
+          "in": "query",
+          "name": "id",
+          "type": "string",
+          "x-example": "sg3621777665"
+        },
+        {
+          "description": "Box Office Mojo genre path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/genre/sg3621777665/"
+        },
+        {
+          "description": "Absolute https://www.boxofficemojo.com genre URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.boxofficemojo.com/genre/sg3621777665/"
+        },
+        {
+          "description": "Sort field",
+          "enum": [
+            "grossToDate",
+            "maxNumTheaters",
+            "openingWeekendGross",
+            "openingNumTheaters",
+            "releaseDate"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Sort direction",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sortDir",
+          "type": "string"
+        },
+        {
+          "description": "Row offset for pagination (page size 100)",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-genres": {
+      "id": "boxofficemojo-genres",
+      "method": "GET",
+      "path": "/boxofficemojo/genres",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "totalGross",
+            "numTitles",
+            "grossToDate"
+          ]
+        },
+        {
+          "name": "sortDir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sort field",
+          "enum": [
+            "totalGross",
+            "numTitles",
+            "grossToDate"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Sort direction",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sortDir",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-lifetime-grosses": {
+      "id": "boxofficemojo-lifetime-grosses",
+      "method": "GET",
+      "path": "/boxofficemojo/lifetime-grosses",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "worldwide",
+            "domestic"
+          ]
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chart area. Allowed values: worldwide, domestic",
+          "enum": [
+            "worldwide",
+            "domestic"
+          ],
+          "in": "query",
+          "name": "area",
+          "type": "string",
+          "x-example": "worldwide"
+        },
+        {
+          "description": "Chart page offset. Allowed values: 0, 200, 400, 600, 800",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-release": {
+      "id": "boxofficemojo-release",
+      "method": "GET",
+      "path": "/boxofficemojo/release",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Box Office Mojo release id",
+          "in": "query",
+          "name": "id",
+          "type": "string",
+          "x-example": "rl3389031937"
+        },
+        {
+          "description": "Box Office Mojo release path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/release/rl3389031937/"
+        },
+        {
+          "description": "Absolute https://www.boxofficemojo.com release URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.boxofficemojo.com/release/rl3389031937/"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-release-group": {
+      "id": "boxofficemojo-release-group",
+      "method": "GET",
+      "path": "/boxofficemojo/release-group",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Box Office Mojo release-group id",
+          "in": "query",
+          "name": "id",
+          "type": "string",
+          "x-example": "gr3486798341"
+        },
+        {
+          "description": "Box Office Mojo release-group path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/releasegroup/gr3486798341/"
+        },
+        {
+          "description": "Absolute https://www.boxofficemojo.com release-group URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.boxofficemojo.com/releasegroup/gr3486798341/"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-showdown": {
+      "id": "boxofficemojo-showdown",
+      "method": "GET",
+      "path": "/boxofficemojo/showdown",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Box Office Mojo showdown id",
+          "in": "query",
+          "name": "id",
+          "type": "string",
+          "x-example": "sd943519236"
+        },
+        {
+          "description": "Box Office Mojo showdown path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/showdown/sd943519236/"
+        },
+        {
+          "description": "Absolute https://www.boxofficemojo.com showdown URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.boxofficemojo.com/showdown/sd943519236/"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-showdowns": {
+      "id": "boxofficemojo-showdowns",
+      "method": "GET",
+      "path": "/boxofficemojo/showdowns",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-title": {
+      "id": "boxofficemojo-title",
+      "method": "GET",
+      "path": "/boxofficemojo/title",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Box Office Mojo title id",
+          "in": "query",
+          "name": "id",
+          "type": "string",
+          "x-example": "tt0499549"
+        },
+        {
+          "description": "Box Office Mojo title path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/title/tt0499549/"
+        },
+        {
+          "description": "Absolute https://www.boxofficemojo.com title URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.boxofficemojo.com/title/tt0499549/"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-weekend-domestic": {
+      "id": "boxofficemojo-weekend-domestic",
+      "method": "GET",
+      "path": "/boxofficemojo/weekend/domestic",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "week",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Domestic weekend year, from 1982 through 2100",
+          "in": "query",
+          "name": "year",
+          "required": true,
+          "type": "integer",
+          "x-example": 2025
+        },
+        {
+          "description": "Weekend number, 1 through 53",
+          "in": "query",
+          "name": "week",
+          "required": true,
+          "type": "integer",
+          "x-example": 52
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-weekend-domestic-by-distributor": {
+      "id": "boxofficemojo-weekend-domestic-by-distributor",
+      "method": "GET",
+      "path": "/boxofficemojo/weekend/domestic/by-distributor",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "week",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Domestic weekend year, from 1982 through 2100",
+          "in": "query",
+          "name": "year",
+          "required": true,
+          "type": "integer",
+          "x-example": 2025
+        },
+        {
+          "description": "Weekend number, 1 through 53",
+          "in": "query",
+          "name": "week",
+          "required": true,
+          "type": "integer",
+          "x-example": 52
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-weekend-domestic-estimates": {
+      "id": "boxofficemojo-weekend-domestic-estimates",
+      "method": "GET",
+      "path": "/boxofficemojo/weekend/domestic/estimates",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "week",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Domestic weekend year, from 1982 through 2100",
+          "in": "query",
+          "name": "year",
+          "required": true,
+          "type": "integer",
+          "x-example": 2025
+        },
+        {
+          "description": "Weekend number, 1 through 53",
+          "in": "query",
+          "name": "week",
+          "required": true,
+          "type": "integer",
+          "x-example": 52
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-year-domestic": {
+      "id": "boxofficemojo-year-domestic",
+      "method": "GET",
+      "path": "/boxofficemojo/year/domestic",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Domestic box office year, from 1977 through 2100",
+          "in": "query",
+          "name": "year",
+          "required": true,
+          "type": "integer",
+          "x-example": 2025
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boxofficemojo-year-worldwide": {
+      "id": "boxofficemojo-year-worldwide",
+      "method": "GET",
+      "path": "/boxofficemojo/year/worldwide",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Box office year, from 1977 through 2100",
+          "in": "query",
+          "name": "year",
+          "required": true,
+          "type": "integer",
+          "x-example": 2025
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
